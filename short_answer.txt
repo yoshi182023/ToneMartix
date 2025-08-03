@@ -1,0 +1,160 @@
+Q1:
+
+The _id remains fixed at 0 across all iterations as a constant identifier,
+while _x decreases by 3 each iteration
+and _y increases by 2.
+
+Q2:
+
+The stuck ball oscillates between x=963 (vx=-5) and x=958 (vx=5),
+and _y doesn't change.
+
+Q3:
+
+it moves normally from there
+
+
+Q4:
+
+delete same memory twice has error
+access memory after it has been deleted has error
+Other test passed.
+
+
+Q5:
+[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+[0.05, 0.05, 0.05, 0.05, -0.05, -0.05, -0.05, -0.05]
+
+
+
+Q6:
+[0.04975, 0.04975, 0.04975, 0.0, -0.05, -0.05, -0.05, -0.05]
+
+
+Q7:
+
+Changing the values from ±0.05 to ±0.25 increases the amplitude of the waveform
+but does not change its frequency or shape.
+As a result, the sound will have the same pitch and timbre, but it will be louder.
+
+
+
+Q8:
+
+
+Q8: Memory Diagrams for ToneMatrix resize() Operation
+
+BEFORE resize(5) - Initial state with 3×3 grid
+
+
+STACK SPACE:
+┌─────────────────────────────────────────────────────────────────────┐
+│                          ToneMatrix Object                          │
+├─────────────────────────────────────────────────────────────────────┤
+│ _gridSize: int                           │ 3                        │
+├─────────────────────────────────────────────────────────────────────┤
+│ _lightSize: int                          │ 2                        │
+├─────────────────────────────────────────────────────────────────────┤
+│ _grid: bool*                             │ 0x1000                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ _instruments: StringInstrument*          │ 0x2000                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ _colorGradient: Color*                   │ 0x3000                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ _lastActionWasOn: bool                   │ true                     │
+├─────────────────────────────────────────────────────────────────────┤
+│ _currentColumn: int                      │ 1                        │
+├─────────────────────────────────────────────────────────────────────┤
+│ _samplesSinceLastPluck: int              │ 150                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+HEAP SPACE:
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x1000 - _grid array 9 elements for 3×3 grid               │
+├─────────────────────────────────────────────────────────────────────┤
+│ [0] [1] [2] [3] [4] [5] [6] [7] [8]                                 │
+│  T   F   F   F   T   F   F   F   T                                  │
+│ (0,0)(0,1)(0,2)(1,0)(1,1)(1,2)(2,0)(2,1)(2,2)                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x2000 - _instruments array (3 elements)                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ [StringInstrument 0] [StringInstrument 1] [StringInstrument 2]      │
+│ freq=440Hz           freq=330Hz           freq=262Hz                │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x3000 - _colorGradient array (3 elements)                 │
+├─────────────────────────────────────────────────────────────────────┤
+│ [Color 0]     [Color 1]     [Color 2]                               │
+│ (250,250,100) (230,140,168) (210,31,236)                            │
+│ TopColor      Interpolated   BottomColor                            │
+└─────────────────────────────────────────────────────────────────────┘
+
+AFTER resize(5) - New state with 5×5 grid
+
+STACK SPACE:
+┌─────────────────────────────────────────────────────────────────────┐
+│                          ToneMatrix Object                          │
+├─────────────────────────────────────────────────────────────────────┤
+│ _gridSize: int                           │ 5                        │
+├─────────────────────────────────────────────────────────────────────┤
+│ _lightSize: int                          │ 2  (unchanged)           │
+├─────────────────────────────────────────────────────────────────────┤
+│ _grid: bool*                             │ 0x4000   NEW ADDRESS     │
+├─────────────────────────────────────────────────────────────────────┤
+│ _instruments: StringInstrument*          │ 0x5000   NEW ADDRESS     │
+├─────────────────────────────────────────────────────────────────────┤
+│ _colorGradient: Color*                   │ 0x6000   NEW ADDRESS     │
+├─────────────────────────────────────────────────────────────────────┤
+│ _lastActionWasOn: bool                   │ true  (unchanged)        │
+├─────────────────────────────────────────────────────────────────────┤
+│ _currentColumn: int                      │ 0  RESET                 │
+├─────────────────────────────────────────────────────────────────────┤
+│ _samplesSinceLastPluck: int              │ 0 RESET                  │
+└─────────────────────────────────────────────────────────────────────┘
+
+HEAP SPACE:
+┌─────────────────────────────────────────────────────────────────────┐
+│ OLD MEMORY - DEALLOCATED (addresses 0x1000, 0x2000, 0x3000)         │
+├─────────────────────────────────────────────────────────────────────┤
+│ 0x1000 - old _grid (deleted)                                        │
+│  0x2000 - old _instruments (deleted)                                │
+│ 0x3000 - old _colorGradient (deleted)                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x4000 - NEW _grid array (25 elements for 5×5 grid)        │
+├─────────────────────────────────────────────────────────────────────┤
+│ [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10]...[24]                 │
+│  T   F   F   F   F   F   T   F   F   F   F ...  F                   │
+│     preserved from old (0,0)    ↑preserved from old (1,1)           │
+│                 ↑new lights (all off)      ↑new lights (all off)    │
+│                                                                     │
+│ Key preserved positions:                                            │
+│ [0] = (0,0) = T (from old grid[0])                                  │
+│ [6] = (1,1) = T (from old grid[4])                                  │
+│ [12]= (2,2) = T (from old grid[8])                                  │
+│ All other positions = F (new lights, initialized off)               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x5000 - NEW _instruments array (5 elements)               │
+├─────────────────────────────────────────────────────────────────────┤
+│ [StringInst 0] [StringInst1][StringInst2][StringInst3][StringInst 4]│
+│ COPIED        COPIED        COPIED         NEW          NEW         │
+│ freq=440Hz    freq=330Hz     freq=262Hz     freq=196Hz   freq=147Hz │
+│ (preserved)    (preserved)    (preserved)    (new)         (new)    │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Address: 0x6000 - NEW _colorGradient array (5 elements)             │
+├─────────────────────────────────────────────────────────────────────┤
+│ [Color 0]     [Color 1]     [Color 2]     [Color 3]     [Color 4]   │
+│ (250,250,100) (240,195,134) (230,140,168) (220,85,202)  (210,31,236)│
+│ TopColor     Interpolated  Interpolated  Interpolated  BottomColor  │
+│ same as old recalculated recalculated  recalculated  same as old    │
+│                                                                     │
+
